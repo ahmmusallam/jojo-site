@@ -12,10 +12,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
 <script>
-/* Appearance: follows the device unless the visitor picked Light or Dark on the home page. */
-(function(){var d=document.documentElement,mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)'),saved=null;try{saved=localStorage.getItem('jojo-theme');}catch(e){}
-function apply(){var t=(saved==='light'||saved==='dark')?saved:(mq&&mq.matches?'dark':'light');d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#000000':'#EBE8E3');}
-apply();if(mq){var on=function(){if(!saved)apply();};mq.addEventListener?mq.addEventListener('change',on):mq.addListener(on);}})();
+/* Appearance: light by default; dark only when the visitor picked it on the home page. */
+(function(){var d=document.documentElement,saved=null;try{saved=localStorage.getItem('jojo-theme');}catch(e){}
+function apply(){var t=saved==='dark'?'dark':'light';d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#000000':'#EBE8E3');}
+apply();})();
 </script>
 <style>
 body{margin:0;background:#EBE8E3}

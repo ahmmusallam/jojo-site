@@ -6,20 +6,18 @@
 <title>Jojo: Your child's health, calmly kept</title>
 <meta name="description" content="Vaccines, medicines, growth and fevers for every child, kept in one calm place on your iPhone. Jojo shows what's due next.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#EBE8E3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EBE8E3">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
-/* Appearance: follows the device (like iOS) unless the visitor picked Light or Dark here. Set before paint. */
+/* Appearance: light by default; dark only when the visitor picks it with the Appearance button. Set before paint. */
 (function(){
-  var d=document.documentElement, mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)'), saved=null;
+  var d=document.documentElement, saved=null;
   try{saved=localStorage.getItem('jojo-theme');}catch(e){}
-  function apply(){var t=(saved==='light'||saved==='dark')?saved:(mq&&mq.matches?'dark':'light');d.setAttribute('data-theme',t);d.setAttribute('data-theme-source',saved?'manual':'system');var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++)m[i].setAttribute('content',t==='dark'?'#000000':'#EBE8E3');}
+  function apply(){var t=saved==='dark'?'dark':'light';d.setAttribute('data-theme',t);d.setAttribute('data-theme-source',saved==='dark'?'manual':'default');var m=document.querySelectorAll('meta[name="theme-color"]');for(var i=0;i<m.length;i++)m[i].setAttribute('content',t==='dark'?'#000000':'#EBE8E3');}
   apply();
-  if(mq){var on=function(){if(!saved)apply();};mq.addEventListener?mq.addEventListener('change',on):mq.addListener(on);}
-  window.jojoTheme={toggle:function(){var now=d.getAttribute('data-theme')==='dark'?'light':'dark';var sys=mq&&mq.matches?'dark':'light';saved=(now===sys)?null:now;try{saved?localStorage.setItem('jojo-theme',saved):localStorage.removeItem('jojo-theme');}catch(e){}apply();return now;}};
+  window.jojoTheme={toggle:function(){var now=d.getAttribute('data-theme')==='dark'?'light':'dark';saved=now==='dark'?'dark':null;try{saved?localStorage.setItem('jojo-theme',saved):localStorage.removeItem('jojo-theme');}catch(e){}apply();return now;}};
 })();
 </script>
 <style>
@@ -470,7 +468,6 @@ posthog.init('phc_s5SJJMSHueZzgabfRgkX5t6JLkMWsZV7CsMWYwBKxwLm',{
   function label(){var dark=document.documentElement.getAttribute('data-theme')==='dark';tb.setAttribute('aria-label',dark?'Switch to light appearance':'Switch to dark appearance');}
   label();
   tb.addEventListener('click',function(){var now=window.jojoTheme.toggle();label();if(window.posthog)posthog.capture('theme_switched',{to:now});});
-  if(window.matchMedia){var mq=window.matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',label):mq.addListener(label));}
   if(!('IntersectionObserver' in window)) return;
   root.classList.add('armed');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -8% 0px'});
