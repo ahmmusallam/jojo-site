@@ -10,6 +10,13 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<script>
+/* Appearance: follows the device unless the visitor picked Light or Dark on the home page. */
+(function(){var d=document.documentElement,mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)'),saved=null;try{saved=localStorage.getItem('jojo-theme');}catch(e){}
+function apply(){var t=(saved==='light'||saved==='dark')?saved:(mq&&mq.matches?'dark':'light');d.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#000000':'#EBE8E3');}
+apply();if(mq){var on=function(){if(!saved)apply();};mq.addEventListener?mq.addEventListener('change',on):mq.addListener(on);}})();
+</script>
 <style>
 body{margin:0;background:#EBE8E3}
 a{color:#6E6A64}a:hover{color:#1D1C1A}
@@ -45,6 +52,21 @@ a{color:#6E6A64}a:hover{color:#1D1C1A}
 .jj .navg,.jj .navg.scrolled{background:#F6F5F2 !important}
 .jj .hl{animation:none !important}
 }
+/* dark: iOS's system dark palette, as on the home page */
+[data-theme="dark"] body,[data-theme="dark"] .jj,[data-theme="dark"] .jj footer{background:#000000 !important;color:#FFFFFF !important}
+[data-theme="dark"] .jj footer{border-top-color:#38383A !important}
+[data-theme="dark"] .jj a[aria-label="Jojo home"],[data-theme="dark"] .jj footer div,[data-theme="dark"] .jj footer a:first-child{color:#FFFFFF !important}
+[data-theme="dark"] .jj .btn{background:#FFFFFF !important;color:#000000 !important}
+[data-theme="dark"] .jj .navg{background:rgba(28,28,30,.6);border-color:rgba(255,255,255,.1)}
+[data-theme="dark"] .jj .navg.scrolled{background:rgba(28,28,30,.82);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+[data-theme="dark"] .pol p,[data-theme="dark"] .pol li{color:rgba(235,235,245,.78)}
+[data-theme="dark"] .pol strong,[data-theme="dark"] .pol .lede p{color:#FFFFFF}
+[data-theme="dark"] .pol p em:only-child{color:rgba(235,235,245,.4)}
+[data-theme="dark"] .pol .lede{background:#1C1C1E;border-color:rgba(255,255,255,.08)}
+[data-theme="dark"] .pol a{text-decoration-color:#48484A}
+[data-theme="dark"] .pol li::marker{color:#FF8F5C}
+[data-theme="dark"] a{color:rgba(235,235,245,.6)}[data-theme="dark"] a:hover{color:#FFFFFF}
+@media (max-width: 768px), (hover: none){[data-theme="dark"] .jj .navg,[data-theme="dark"] .jj .navg.scrolled{background:#1C1C1E !important}}
 </style>
 </head>
 <body>
